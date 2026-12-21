@@ -16,8 +16,7 @@ var map = new ol.Map({
     })
 });
 
-//initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([423593.277141, 1171598.400261, 7329124.449826, 5757046.199556], map.getSize());
+// Cadrage initial appliqué dans resources/legende.js en fonction de la largeur disponible.
 
 //change cursor
 function pointerOnFeature(evt) {
@@ -500,102 +499,7 @@ var bottomLeftContainerDiv = document.getElementById('bottom-left-container')
 var topRightContainerDiv = document.getElementById('top-right-container')
 var bottomRightContainerDiv = document.getElementById('bottom-right-container')
 
-//title
-
-var Title = new ol.control.Control({
-    element: (() => {
-        var titleElement = document.createElement('div');
-        titleElement.className = 'bottom-left-title ol-control';
-        titleElement.innerHTML = '<h2 class="project-title">Le pluralisme des médias en Europe (2010–2025)</h2>';
-        return titleElement;
-    })(),
-    target: 'bottom-left-container'
-});
-map.addControl(Title)
-    
-//abstract
-
-var Abstract = new ol.control.Control({
-    element: (() => {
-        var titleElement = document.createElement('div');
-        titleElement.className = 'bottom-left-abstract ol-control';
-        titleElement.id = 'abstract';
-
-        var linkElement = document.createElement('a');
-
-        if (1127 > 240) {
-            linkElement.setAttribute("onmouseenter", "showAbstract()");
-            linkElement.setAttribute("onmouseleave", "hideAbstract()");
-            linkElement.innerHTML = 'i';
-
-            window.hideAbstract = function() {
-                linkElement.classList.add("project-abstract");
-                linkElement.classList.remove("project-abstract-uncollapsed");
-                linkElement.innerHTML = 'i';
-            }
-
-            window.showAbstract = function() {
-                linkElement.classList.remove("project-abstract");
-                linkElement.classList.add("project-abstract-uncollapsed");
-                linkElement.innerHTML = 'Cette cartographie étudie l’évolution du pluralisme politique dans les médias de 31 pays européens entre 2010 et 2025.<br />L’indice utilisé, développé par le programme de recherche V-Dem, repose sur des évaluations d’experts portant sur trois critères :<br />La diversité des opinions politiques représentées dans les médias.<br />La possibilité de critiquer le gouvernement.<br />L’impartialité du traitement des partis d’opposition.<br />L’indice varie de 0 à 1. Une valeur élevée traduit des conditions plus favorables au pluralisme de l’information.<br />Quatre cartes réalisées avec des seuils identiques permettent de comparer les situations en 2010, 2015, 2020 et 2025. Une cinquième représente l’évolution de l’indice sur quinze ans. Les résultats restent des estimations comportant une part d’incertitude.<br />La Belgique est exclue de l’analyse en 2025 et du calcul d’évolution en raison d’un nombre insuffisant d’évaluateurs.<br />Sources<br />https://www.v-dem.net/data/the-v-dem-dataset/<br />https://www.v-dem.net/documents/70/codebook_v16.pdf<br />Réalisation : Nicolas Okonek<br />Projet de visualisation et webmapping, Master 2 AIR<br />Université Côte d’Azur, Nice — 2026.';
-            }
-
-            hideAbstract();
-        } else {
-            linkElement.classList.add("project-abstract-uncollapsed");
-            linkElement.innerHTML = 'Cette cartographie étudie l’évolution du pluralisme politique dans les médias de 31 pays européens entre 2010 et 2025.<br />L’indice utilisé, développé par le programme de recherche V-Dem, repose sur des évaluations d’experts portant sur trois critères :<br />La diversité des opinions politiques représentées dans les médias.<br />La possibilité de critiquer le gouvernement.<br />L’impartialité du traitement des partis d’opposition.<br />L’indice varie de 0 à 1. Une valeur élevée traduit des conditions plus favorables au pluralisme de l’information.<br />Quatre cartes réalisées avec des seuils identiques permettent de comparer les situations en 2010, 2015, 2020 et 2025. Une cinquième représente l’évolution de l’indice sur quinze ans. Les résultats restent des estimations comportant une part d’incertitude.<br />La Belgique est exclue de l’analyse en 2025 et du calcul d’évolution en raison d’un nombre insuffisant d’évaluateurs.<br />Sources<br />https://www.v-dem.net/data/the-v-dem-dataset/<br />https://www.v-dem.net/documents/70/codebook_v16.pdf<br />Réalisation : Nicolas Okonek<br />Projet de visualisation et webmapping, Master 2 AIR<br />Université Côte d’Azur, Nice — 2026.';
-        }
-
-        titleElement.appendChild(linkElement);
-        return titleElement;
-    })(),
-    target: 'bottom-left-container'
-});
-map.addControl(Abstract);
-
-
-//geolocate
-
-
-
-//measurement
-
-
-
-
-
-//geocoder
-
-
-//layer search
-
-
-//scalebar
-
-
-//layerswitcher
-
-var layerSwitcher = new ol.control.LayerSwitcher({
-    activationMode: 'click',
-	startActive: true,
-	tipLabel: "Layers",
-    target: 'top-right-container',
-	collapseLabel: '»',
-	collapseTipLabel: 'Close'
-    });
-map.addControl(layerSwitcher);
-if (hasTouchScreen || isSmallScreen) {
-	document.addEventListener('DOMContentLoaded', function() {
-		setTimeout(function() {
-			layerSwitcher.hidePanel();
-		}, 500);
-	});	
-}
-
-
-
-
-
+// Le panneau de lecture de la carte est défini dans index.html et resources/legende.js.
 
 //attribution
 var bottomAttribution = new ol.control.Attribution({

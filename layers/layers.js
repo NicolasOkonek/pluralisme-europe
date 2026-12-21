@@ -140,26 +140,3 @@ lyr_Indice2010_5.set('fieldLabels', {'fid': 'hidden field', 'ISO3': 'hidden fiel
 lyr_Indice2010_5.on('precompose', function(evt) {
     evt.context.globalCompositeOperation = 'normal';
 });
-
-// Aide facultative pour qgis2web + OpenLayers. À la fin de layers/layers.js.
-(() => {
-    // Le nom de chaque carte commence par "Indice" ou "Évolution".
-    const cartes = layersList.filter(c => /^(Indice|Évolution|Evolution) /i.test(c.get('title') || ''));
-    if (cartes.length !== 5) return; // Sinon, conserver le menu normal.
-  
-    for (const couche of cartes) {
-      // Le sélecteur d’OpenLayers affiche une seule couche de type "base" à la fois.
-      couche.set('type', 'base');
-      const legende = couche.get('title');
-      const nom = legende.split('<br')[0];
-  
-      // Garder uniquement la légende active et fermer la fiche à chaque changement.
-      function actualiser() {
-        couche.set('title', couche.getVisible() ? legende : nom);
-        if (typeof overlayPopup !== 'undefined') overlayPopup.setPosition(undefined);
-      }
-      actualiser();
-      couche.on('change:visible', actualiser);
-    }
-  })();
-  

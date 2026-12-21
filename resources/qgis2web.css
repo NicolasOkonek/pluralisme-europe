@@ -424,3 +424,48 @@ td video {
     color: orangered;
 	font-size: 15px;
 }
+/* Titre et légende en haut à droite. Les espaces entre les contrôles
+   restent disponibles pour manipuler la carte. */
+#top-right-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: calc(100% - 60px);
+    pointer-events: none;
+}
+#top-right-container > .ol-control {
+    pointer-events: auto;
+    float: none;
+    box-sizing: border-box;
+    margin: 8px 8px 0 0;
+    max-width: calc(100% - 8px);
+}
+#top-right-container > .top-right-title {
+    flex-shrink: 0;
+}
+.top-right-title .project-title {
+    font-size: clamp(14px, 1.25vw, 19px);
+    line-height: 1.3;
+    padding: 6px 9px;
+    text-align: center;
+}
+.layer-switcher .panel > ul {
+    margin-top: 0.4em;
+}
+.layer-switcher .titre-legende {
+    margin: 0 10px 4px;
+    padding: 5px 0 6px;
+    border-bottom: 1px solid #d6dcdf;
+    font-size: 13px;
+    font-weight: 600;
+    color: #53606a;
+}
+@media (max-width: 470px) {
+    #top-right-container > .layer-switcher.shown {
+        max-width: calc(100vw - 150px);
+    }
+    #top-right-container .layer-switcher .panel {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}

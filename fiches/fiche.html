@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le pluralisme des médias en Europe · Fiche pays</title>
+  <link rel="stylesheet" href="fiche.css">
+  <script defer src="series.js"></script>
+  <script defer src="reperes.js"></script>
+  <script defer src="graphique.js"></script>
+</head>
+<body class="pays">
+  <header class="bandeau">
+    <div>
+      <span class="rubrique">Pluralisme politique dans les médias</span>
+      <h1 id="nom"></h1>
+    </div>
+    <button id="quitter" hidden>Fermer <span aria-hidden="true">×</span></button>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre-graphe">
+      <div class="entete-graphe">
+        <h2 id="titre-graphe">Évolution de l’indice</h2>
+        <span id="periode"></span>
+      </div>
+      <div class="bilan"><strong id="ecart"></strong><span id="calcul"></span></div>
+
+      <!-- Les données produisent les positions du tracé et des boutons. -->
+      <div id="graphique" role="group" aria-label="Indice annuel de 0 à 1. Choisir une année avec les flèches du clavier ou en cliquant sur un point.">
+        <svg id="courbe" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <polygon id="bande"></polygon>
+          <polyline id="ligne"></polyline>
+        </svg>
+        <div id="curseur" aria-hidden="true"></div>
+        <div id="points"></div>
+      </div>
+      <div class="legende">
+        <span><i class="trait"></i>Indice</span>
+        <span><i class="plage"></i>Incertitude</span>
+        <span><i class="orange"></i>Repère historique</span>
+      </div>
+      <div class="lecture">
+        <button id="avant" aria-label="Année précédente">‹</button>
+        <div id="valeurs" aria-live="polite" aria-atomic="true">
+          <strong id="annee"></strong>
+          <strong id="score"></strong>
+          <span id="bornes"></span>
+        </div>
+        <button id="apres" aria-label="Année suivante">›</button>
+      </div>
+      <p class="aide">Sélectionner une année sur la courbe pour consulter le détail de l’indice. Les points orange donnent accès aux événements de l’année.</p>
+    </section>
+
+    <section id="histoire" aria-labelledby="titre-histoire">
+      <h2 id="titre-histoire">Repères historiques</h2>
+      <p class="prudence">Les événements retenus donnent un aperçu des débats sur le pluralisme dans ce pays. On ignore dans quelle mesure ils ont influencé l’évaluation des experts.</p>
+      <div id="liste"></div>
+    </section>
+
+    <section id="details">
+      <details>
+        <summary><span>Quels critères ont servi à calculer l’indice en <span id="annee-detail"></span>&#8239;?</span></summary>
+        <p id="rappel-indice"></p>
+        <table aria-label="Estimations de V-Dem et nombre d’experts par critère">
+          <thead><tr><th scope="col">Critère</th><th scope="col">Estimation</th><th scope="col">Experts</th></tr></thead>
+          <tbody id="dimensions"></tbody>
+        </table>
+        <p>L’échelle de 0 à 1 s’applique uniquement à l’indice. Chaque critère a sa propre échelle, avec des valeurs parfois négatives. Pour suivre son évolution, on peut comparer la même ligne à deux dates différentes.</p>
+        <p id="exemple-critere"></p>
+        <a href="../methode/indice.html#criteres" target="_blank" rel="noopener">Consulter les trois questions posées aux experts</a>
+      </details>
+      <details>
+        <summary>Indice et marge d’incertitude par année</summary>
+        <table>
+          <thead><tr><th scope="col">Année</th><th scope="col">Indice</th><th scope="col">Borne basse</th><th scope="col">Borne haute</th></tr></thead>
+          <tbody id="tableau"></tbody>
+        </table>
+        <p>Les deux dernières colonnes délimitent la bande bleu clair qui entoure la courbe. Plus cette bande est large, moins l’estimation est précise.</p>
+        <a href="../donnees/Pluralisme_Europe_FR.csv" download>Télécharger les données des 31 pays · CSV</a>
+      </details>
+    </section>
+    <footer>
+      <a href="../methode/indice.html" target="_blank" rel="noopener">Comment l’indice est-il calculé&#8239;?</a>
+      <p>Coppedge et al. (2026), <a href="https://www.v-dem.net/data/dataset-archive/" target="_blank" rel="noopener">V-Dem Country-Year v16</a>, <a href="https://www.v-dem.net/documents/70/codebook_v16.pdf#page=346" target="_blank" rel="noopener">v2xme_altinf</a>. Données et calculs sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener" target="_blank">CC BY-SA 4.0</a>.</p>
+      <p>Nicolas Okonek · Master 2 AIR · Université Côte d’Azur</p>
+    </footer>
+  </main>
+
+  <template id="modele">
+    <details class="evenement">
+      <summary>
+        <img class="miniature" alt="">
+        <span class="intitule"><span class="date"></span><span class="valeur-annuelle"></span><strong></strong></span>
+      </summary>
+      <div class="recit">
+        <p class="texte"></p>
+        <div class="renvois"></div>
+        <figure>
+          <a class="agrandir" target="_blank" rel="noopener"><img class="photo" alt=""></a>
+          <figcaption><span class="legende-photo"></span> <span class="credits"></span></figcaption>
+        </figure>
+      </div>
+    </details>
+  </template>
+</body>
+</html>

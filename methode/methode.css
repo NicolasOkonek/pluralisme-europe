@@ -1,0 +1,322 @@
+/* 1. Sur la carte. Les sélecteurs ciblent seulement le bouton et la fenêtre. */
+#ouvrir-methode, #methode {
+  font: 16px/1.45 "Segoe UI", Arial, sans-serif;
+  color: #112e48;
+  border: 0;
+  box-sizing: border-box;
+}
+#ouvrir-methode {
+  position: fixed;
+  top: 78px;
+  width: max-content;
+  white-space: nowrap;
+  left: 9px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 15px 10px 12px;
+  border: 1px solid #d5e0e9;
+  border-left: 4px solid #12699c;
+  border-radius: 6px;
+  box-shadow: 0 2px 9px #0e2d442e;
+  background: #fff;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#ouvrir-methode::before {
+  /* Pictogramme de livre ouvert, intégré pour pouvoir tester hors connexion. */
+  content: "";
+  width: 21px;
+  flex: 0 0 21px;
+  height: 22px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312699c' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 6C8 3 4 4 1.8 4.8V20c2-.8 6.2-2 10.2.6 4-2.6 8.2-1.4 10.2-.6V4.8C20 4 16 3 12 6v14.6'/%3E%3C/svg%3E");
+}
+#ouvrir-methode:hover { background: #edf6fc; }
+#ouvrir-methode:focus-visible, #methode button:focus-visible, .article :focus-visible {
+  outline: 3px solid #db9035;
+  outline-offset: 2px;
+}
+#methode {
+  position: fixed;
+  inset: 0;
+  margin: auto auto auto 12px;
+  padding: 0;
+  width: min(675px, calc(100vw - 24px));
+  height: min(950px, calc(100vh - 24px));
+  height: min(950px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 12px 50px #09243942;
+  background: white;
+}
+#methode[open] { display: flex; flex-direction: column; }
+#methode::backdrop { background: rgb(10 31 52 / 36%); }
+#methode header, #fermer-methode {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+#methode header {
+  padding: 5px 12px 5px 25px;
+  background: #103459;
+  justify-content: space-between;
+  flex: none;
+}
+#methode header span {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+#fermer-methode {
+  border-radius: 5px;
+  padding: 0 10px;
+  min-height: 40px;
+  font: 600 15px "Segoe UI", Arial, sans-serif;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  gap: 9px;
+}
+#fermer-methode::after { content: "×"; font: 25px/1 Arial, sans-serif; }
+#fermer-methode:hover { background: #ffffff20; }
+#methode iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+
+/* 2. Dans indice.html. Les règles qui suivent ne changent pas le style de la carte. */
+.article {
+  --encre: #0e3157;
+  --lien: #075d86;
+  --bord: #d3e1ea;
+  --discret: #4a6374;
+  --marge: clamp(19px, 5vw, 40px);
+  margin: 0;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+  color: #253e51;
+  background: white;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.article * { box-sizing: border-box; }
+.article main { max-width: 760px; margin: auto; padding: 0 var(--marge); }
+.article nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  border-bottom: 1px solid var(--bord);
+  box-shadow: 0 2px 5px #112c4710;
+}
+.article [id] { scroll-margin-top: 54px; }
+.article a {
+  color: var(--lien);
+  text-decoration-color: #83b9cc;
+  text-underline-offset: .2em;
+}
+.article a:hover { color: #042749; text-decoration-color: currentColor; }
+.article nav a {
+  padding: 12px clamp(4px, 1.5vw, 15px);
+  text-decoration: none;
+  color: #274c6a;
+  font-weight: 600;
+  font-size: 14px;
+}
+.article nav a:hover, .article nav a:focus-visible { background: #edf5f9; }
+.article :is(a, summary) { scroll-margin-block: 62px 10px; }
+.article header { padding: 27px 0 0; }
+.article h1, .article h2, .article figcaption {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--encre);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.13;
+  text-wrap: balance;
+  margin: 0;
+}
+.article h1 { font-size: clamp(31px, 5.8vw, 42px); }
+.article h2 { font-size: clamp(26px, 4.3vw, 32px); }
+.article h3 { font-size: 18px; color: var(--encre); margin: 22px 0 6px; line-height: 1.3; }
+.article p { margin: 9px 0; }
+.article p.rubrique {
+  color: #10687a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  margin: 0 0 9px;
+}
+.article .chapeau {
+  margin: 14px 0 0;
+  color: #425d71;
+  font-size: 18px;
+  line-height: 1.46;
+}
+.article section { margin: 27px 0 0; padding: 26px 0 0; border-top: 1px solid var(--bord); }
+.article strong, .article th { color: var(--encre); }
+.article .liens { display: flex; flex-wrap: wrap; gap: 5px 21px; margin: 12px 0; }
+.article .liens a, .article aside a, .article details > a { font-size: 15px; font-weight: 600; }
+.article aside {
+  margin-top: 24px;
+  padding: 18px 22px;
+  border-left: 3px solid #237f80;
+  background: #f0f7f6;
+}
+.article aside h3 { margin-top: 0; }
+.article .aide, .article caption { color: var(--discret); font-size: 14px; }
+.article code { color: #15435e; font: .93em Consolas, monospace; }
+.article details { margin-top: 12px; padding: 0 15px; border: 1px solid var(--bord); border-radius: 8px; }
+.article summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 15px 0;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--encre);
+}
+.article summary::-webkit-details-marker { display: none; }
+.article summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin: -4px 3px 0 auto;
+  border: solid var(--lien);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.article details[open] > summary::after { transform: rotate(225deg); margin-top: 5px; }
+.article summary:hover { color: var(--lien); }
+.article .numero { font-size: 14px; color: #117678; }
+.article details[open] { padding-bottom: 16px; }
+.article details[open] > summary { border-bottom: 1px solid var(--bord); margin-bottom: 12px; }
+.article ol, .article ul { padding-left: 1.55em; }
+.article li { margin-bottom: 10px; padding-left: 4px; }
+.article li::marker { color: #136c7a; font-weight: 700; }
+.article .etapes li { margin-bottom: 15px; }
+.article .echelle, .article figure {
+  margin: 19px 0;
+  border: 1px solid #d5e4ef;
+  padding: 18px 20px;
+  background: #f4f8fc;
+  border-radius: 9px;
+}
+.article .gradient {
+  height: 12px;
+  border: 1px solid #c1d4e5;
+  margin: 14px 0 4px;
+  background: linear-gradient(90deg, #f7fbff, #d1e2f3, #9ac8e0, #529dcc, #1d6cb1, #08306b);
+}
+.article .extremes { display: flex; gap: 10px; justify-content: space-between; font-size: 14px; color: var(--encre); }
+.article .extremes span:last-child { text-align: right; }
+.article .echelle p { margin-bottom: 0; font-size: 15px; }
+.article figure { --col1: 45px; --col3: 54px; }
+.article figcaption { font-size: 25px; }
+.article .cle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #365268;
+  line-height: 1.25;
+  margin: 17px 0;
+}
+.article .point, .article .rail::after {
+  border-radius: 100%;
+  width: 11px;
+  height: 11px;
+  background: #0d3765;
+  flex: none;
+}
+.article .trait, .article .rail::before {
+  background: #359999;
+  height: 6px;
+  border-radius: 6px;
+  flex: none;
+}
+.article .trait { width: 30px; margin-left: 12px; }
+.article .cas { border-top: 1px solid #cfdde8; margin-top: 14px; }
+.article .cas h3 { margin-top: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+.article .cas h3 span { color: #9c3d21; font-size: 16px; }
+.article .cas p { font-size: 15px; }
+.article .axe {
+  margin: 0 var(--col3) 0 var(--col1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--discret);
+}
+.article .ligne {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--col1) 1fr var(--col3);
+  font-size: 15px;
+  line-height: 28px;
+}
+.article .ligne strong { text-align: right; }
+.article .rail {
+  position: relative;
+  height: 2px;
+  background: #bfd0db;
+}
+.article .rail::before, .article .rail::after { content: ""; position: absolute; top: 50%; }
+.article .rail::before { left: var(--bas); right: calc(100% - var(--haut)); transform: translateY(-50%); }
+.article .rail::after { left: var(--valeur); transform: translate(-50%, -50%); }
+.article figure details { border: 0; padding: 0; margin-top: 4px; }
+.article figure summary { padding: 8px 0; font-size: 15px; }
+.article table { width: 100%; font-size: 14px; border-collapse: collapse; }
+.article td, .article th { text-align: left; padding: 6px 3px; border-bottom: 1px solid var(--bord); }
+.article caption { text-align: left; padding-bottom: 6px; }
+.article .telecharger {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 15px;
+  border-radius: 5px;
+  background: #0c567f;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.article .telecharger:hover { background: var(--encre); }
+.article .references { font-size: 15px; }
+.article footer {
+  border-top: 1px solid var(--bord);
+  margin-top: 24px;
+  padding: 20px 0 32px;
+  font-size: 15px;
+  color: var(--discret);
+}
+.article footer a { display: block; width: fit-content; margin-top: 12px; }
+
+/* 3. Petits écrans. La fenêtre s'ouvre en plein écran sur téléphone. */
+@media (max-width: 700px) {
+  #methode { margin: 0; width: 100%; height: 100%; height: 100dvh; border-radius: 0; }
+  #methode header { padding: 5px 7px 5px 16px; }
+  #ouvrir-methode { white-space: normal; max-width: 166px; padding: 8px; gap: 6px; font-size: 14px; top: 92px; }
+}
+@media (max-width: 470px) {
+  #ouvrir-methode { width: min(123px, calc(100vw - 218px)); min-width: 100px; line-height: 1.26; }
+  #ouvrir-methode::before { display: none; }
+  .article nav a { font-size: 13px; padding: 13px 3px; }
+  .article header { padding-top: 20px; }
+  .article p.rubrique { font-size: 11px; }
+  .article aside, .article .echelle, .article figure { padding: 14px; }
+  .article .cle { font-size: 12px; gap: 5px; }
+  .article .trait { width: 20px; margin-left: 3px; }
+  .article .extremes { font-size: 12px; }
+  .article table { font-size: 13px; }
+  .article summary { gap: 8px; }
+}
+@media (max-width: 350px) {
+  #ouvrir-methode { font-size: 13px; padding: 8px 6px; }
+}

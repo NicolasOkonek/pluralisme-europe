@@ -1,0 +1,103 @@
+/* Habillage indépendant des couleurs et des classes de l'export QGIS. */
+#choix-carte, #a-propos {
+  --nuit: #103459;
+  --bleu: #12699c;
+  position: fixed;
+  z-index: 22;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: min(338px, calc(100vw - 72px));
+  color: #1b3851;
+  background: white;
+  border: 1px solid #ccdce6;
+  border-radius: 10px;
+  box-shadow: 0 3px 16px #10345924;
+  font: 14px/1.39 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#choix-carte { right: 12px; top: 12px; max-height: calc(100vh - 45px); max-height: calc(100dvh - 45px); }
+#choix-carte header { padding: 14px 18px 0; background: var(--nuit); color: white; }
+#choix-carte p, #a-propos p { margin: 0; }
+#choix-carte .territoire { color: #bfdef0; font-size: 12px; letter-spacing: .09em; font-weight: 600; text-transform: uppercase; }
+#choix-carte h1 { margin: 6px 0 12px; font: bold 26px/1.07 Georgia, serif; text-wrap: balance; color: white; }
+#plier { width: 100%; padding: 9px 0 11px; background: none; color: white; border: 0; border-top: 1px solid #ffffff42; display: flex; align-items: center; justify-content: space-between; gap: 5px; cursor: pointer; font: 600 14px/1.25 "Segoe UI", Arial, sans-serif; text-align: left; }
+#action-legende { font-size: 12px; font-weight: normal; color: #def2ff; text-align: right; }
+#action-legende::after { content: ""; display: inline-block; vertical-align: middle; width: 6px; height: 6px; margin: 2px 3px 0 8px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(-45deg); }
+#plier[aria-expanded="false"] #action-legende::after { transform: rotate(135deg); margin-top: -5px; }
+#plier:hover #action-legende { text-decoration: underline; }
+#corps-legende { padding: 13px 18px 0; }
+#choix-carte fieldset { margin: 13px 0; padding: 0; border: 0; min-width: 0; }
+#choix-carte legend, #choix-carte h2 { font: 600 15px/1.3 "Segoe UI",Arial,sans-serif; margin: 0 0 7px; color: var(--nuit); padding: 0; }
+#choix-carte h2 { border-top: 1px solid #dae4ed; padding-top: 12px; }
+.dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.dates label { position: relative; }
+.dates label.evolution { grid-column: 1 / -1; }
+.dates input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.dates span { display: block; padding: 7px 0; color: var(--nuit); border: 1px solid #b8cfdf; border-radius: 5px; font-weight: 600; text-align: center; cursor: pointer; }
+.dates label:hover span { background: #e7f2fa; }
+.dates input:checked + span { background: var(--bleu); border-color: var(--bleu); color: white; }
+#choix-carte :focus-visible, #a-propos :focus-visible, .dates input:focus-visible + span { outline: 3px solid #ed922b; outline-offset: 1px; }
+#classes { list-style: none; margin: 9px 0 6px; padding: 0; }
+#classes li, #gris { display: flex; align-items: center; gap: 9px; min-height: 22px; }
+#classes li span { margin-left: auto; font-size: 12px; color: #50697d; text-align: right; }
+#classes img, #gris img { width: 23px; height: 18px; object-fit: fill; }
+#gris { cursor: pointer; font-size: 13px; }
+#gris input { order: 2; width: 16px; height: 16px; margin: 0 0 0 auto; accent-color: var(--bleu); }
+#choix-carte #belgique { font-size: 12px; color: #50697d; margin-top: 3px; }
+#choix-carte .consigne { margin: 12px -18px 0; padding: 10px 18px 12px; background: #edf5fa; color: var(--nuit); }
+#a-propos { left: 10px; bottom: 10px; width: max-content; max-width: min(calc(100vw - 20px),340px); max-height: 56vh; font-size: 13px; }
+#a-propos summary { cursor: pointer; color: var(--nuit); font-weight: 600; padding: 9px 12px; }
+#a-propos p { padding: 0 15px 11px; }
+#a-propos a { color: #096596; }
+@media (max-height: 792px) {
+  #choix-carte { font-size: 13px; }
+  #choix-carte header { padding-top: 10px; }
+  #choix-carte h1 { font-size: 23px; margin: 4px 0 9px; }
+  #corps-legende { padding-top: 10px; }
+  #choix-carte fieldset { margin: 9px 0; }
+  #classes li { min-height: 20px; }
+  .dates span { padding: 5px 0; }
+}
+@media (max-width: 760px), (max-height: 490px) {
+  #choix-carte { right: 7px; top: 8px; max-height: calc(100dvh - 32px); z-index: 23; }
+  #choix-carte header { padding: 10px 12px 0; }
+  #choix-carte h1 { margin: 4px 0 9px; font-size: 20px; }
+  #choix-carte .territoire { font-size: 11px; }
+  #plier { font-size: 13px; }
+  #ouvrir-methode { top: auto; left: 8px; bottom: 64px; max-width: 165px; width: max-content; font-size: 14px; padding: 8px; white-space: normal; }
+  #a-propos { bottom: 25px; left: 8px; }
+  #choix-carte:has(#plier[aria-expanded=true]) { width: min(338px,calc(100vw - 16px)); }
+  #classes li span { font-size: 11.5px; }
+  #corps-legende { padding-left: 14px; padding-right: 14px; }
+  #choix-carte .consigne { margin-left: -14px; margin-right: -14px; }
+}
+@media (max-width: 390px) {
+  #choix-carte { font-size: 13px; }
+  #choix-carte h1 { font-size: 19px; }
+  #action-legende { font-size: 11px; }
+}
+
+#echelle-repliee { display:none; }
+#plier[aria-expanded=false] + #echelle-repliee {
+  display:flex; gap:9px; font-size:12px; color:#e7f2fa;
+  align-items:center; padding: 1px 0 11px;
+}
+#echelle-repliee i { height:8px; border-radius:2px; flex:1; border:1px solid #fff9;
+  background:linear-gradient(to right,#f7fbff,#d1e2f3,#9ecae1,#56a0ce,#236cae,#08306b); }
+#echelle-repliee.ecart i { background:linear-gradient(to right,#8c2c1e,#d56038,#efa26a,#fae8d2,#a2d9d3); }
+#gris { flex-wrap:nowrap; font-size:12.5px; }
+#gris input { flex:none; }
+#choix-carte .consigne { font-size:13px; }
+@media (min-width:761px) and (max-height:690px) {
+  #choix-carte h1 { font-size:22px; }
+  #choix-carte h2 { padding-top:9px; }
+  #choix-carte #belgique { font-size:12px; }
+  #choix-carte .consigne { margin-top:7px; padding-block:7px; }
+}
+@media (max-width:760px), (max-height:490px) {
+  body:has(#plier[aria-expanded=true]) :is(#ouvrir-methode,#a-propos) {visibility:hidden;}
+  #choix-carte:has(#plier[aria-expanded=true]) { max-height:calc(100dvh - 16px); }
+  #choix-carte:has(#plier[aria-expanded=true]) header { position:sticky; top:0; z-index:1; }
+  #a-propos[open] { z-index:24; }
+}
